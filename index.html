@@ -25,6 +25,10 @@ audio{width:100%;margin:.5rem 0}
 a{color:var(--verde)}
 a,button{font-size:1.2rem}
 a:focus-visible,audio:focus-visible,button:focus-visible{outline:4px solid var(--oro2);outline-offset:2px}
+.reproducir{display:block;width:100%;min-height:4rem;margin:.75rem 0 .25rem;padding:.75rem 1rem;background:linear-gradient(135deg,var(--verde),var(--verde2));color:#fff;border:none;border-radius:.9rem;font-size:1.45rem;font-weight:700;cursor:pointer}
+.reproducir:hover{filter:brightness(1.12)}
+.reproducir:focus-visible{outline:4px solid var(--oro2);outline-offset:3px}
+.estado{font-weight:700;color:var(--verde);margin:.25rem 0 .5rem}
 .vol{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
 .vol button{min-height:3rem;padding:.5rem 1rem;background:#fff;color:var(--verde);border:3px solid var(--verde);border-radius:.75rem;font-weight:700;cursor:pointer}
 .vol button:hover{background:var(--verde);color:#fff}
@@ -54,6 +58,8 @@ footer p{margin:0}
 <section class="card" aria-labelledby="afm">
 <h2 id="afm"><span class="emoji" aria-hidden="true">🎧</span>Escucha Amistad FM</h2>
 <p>Amistad FM, cruzando fronteras, transmite en vivo. Usa el reproductor o los botones de volumen; también puedes abrir el enlace directo si tu reproductor no suena.</p>
+<button type="button" class="reproducir" id="btn-reproducir" aria-describedby="estado-reproductor">Reproducir Amistad FM</button>
+<p class="estado" id="estado-reproductor" role="status" aria-live="polite">En pausa</p>
 <audio controls preload="none" aria-label="Reproductor de Amistad FM" src="https://jcbroadcast.org:8000/amistadfm"></audio>
 <div class="vol" role="group" aria-label="Volumen de Amistad FM"><button type="button" data-vol="1" aria-label="Subir volumen de Amistad FM">Subir volumen</button><button type="button" data-vol="-1" aria-label="Bajar volumen de Amistad FM">Bajar volumen</button><span class="volv" role="status" aria-live="polite">Volumen 100%</span></div>
 <p>Si el reproductor no suena, <a href="https://jcbroadcast.org:8000/amistadfm">escucha Amistad FM por el enlace directo</a>.</p>
@@ -69,6 +75,16 @@ footer p{margin:0}
 <footer><p>© Amistad FM</p></footer>
 <script>
 (function(){
+  var a=document.querySelector('audio'),b=document.getElementById('btn-reproducir'),st=document.getElementById('estado-reproductor');
+  function pintar(){var sonando=!a.paused&&!a.ended;b.textContent=sonando?'Pausar Amistad FM':'Reproducir Amistad FM';st.textContent=sonando?'Reproduciendo Amistad FM':'En pausa'}
+  if(b&&a){
+    b.addEventListener('click',function(){
+      if(a.paused){var pr=a.play();if(pr&&pr.catch){pr.catch(function(){st.textContent='No se pudo iniciar. Probá con el reproductor de abajo o el enlace directo.'})}}
+      else{a.pause()}
+    });
+    a.addEventListener('play',pintar);a.addEventListener('pause',pintar);a.addEventListener('ended',pintar);
+    a.addEventListener('error',function(){st.textContent='No se pudo cargar la transmisión. Probá el enlace directo.'});
+  }
   document.querySelectorAll('.vol button').forEach(function(b){
     b.addEventListener('click',function(){
       var g=b.closest('.vol'),a=g.parentElement.querySelector('audio'),v=g.querySelector('.volv');
