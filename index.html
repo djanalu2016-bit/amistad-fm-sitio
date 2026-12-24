@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Amistad FM: Cruzando fronteras. Emisora en línea para escuchar en vivo desde cualquier lugar.">
+<title>Amistad FM: Cruzando fronteras</title>
+<style>
+:root{--verde:#146356;--verde2:#2a8f7c;--menta:#e8f6f2;--oro:#c98b27;--oro2:#7a5200;--fondo:#f6faf9;--texto:#16211f}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;font-size:1.2rem;line-height:1.6;background:var(--fondo);color:var(--texto);margin:0}
+.skip{position:absolute;left:-999px;background:#fff;padding:.5rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+.hero{background:linear-gradient(160deg,var(--verde) 0%,var(--verde2) 60%,#7fc9b8 100%);color:#fff;text-align:center;padding:3rem 1rem 0;position:relative;overflow:hidden}
+.hero .icono{width:72px;height:72px;margin:0 auto .75rem;display:block}
+.hero h1{font-size:3rem;margin:0 0 .5rem;letter-spacing:.02em;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hero .lema{font-size:1.4rem;font-weight:700;color:#ffe3a3;margin:0 0 .25rem;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.hero .desde{font-size:1.1rem;margin:0 0 2rem;opacity:.95}
+.hero svg.ola{display:block;width:100%;height:90px;margin-top:1rem}
+.wrap{max-width:44rem;margin:0 auto;padding:1rem}
+.card{background:#fff;border-radius:1rem;box-shadow:0 4px 18px rgba(20,99,86,.12);padding:1.5rem;margin:1.25rem 0;border-top:6px solid var(--oro)}
+.card h2{font-size:1.6rem;color:var(--verde);margin:.25rem 0 .75rem}
+.card h2 .emoji{margin-right:.4rem}
+audio{width:100%;margin:.5rem 0}
+a{color:var(--verde)}
+a,button{font-size:1.2rem}
+a:focus-visible,audio:focus-visible,button:focus-visible{outline:4px solid var(--oro2);outline-offset:2px}
+.vol{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.vol button{min-height:3rem;padding:.5rem 1rem;background:#fff;color:var(--verde);border:3px solid var(--verde);border-radius:.75rem;font-weight:700;cursor:pointer}
+.vol button:hover{background:var(--verde);color:#fff}
+.volv{font-size:1.1rem;font-weight:700;color:var(--verde)}
+.pronto{background:var(--menta);border:2px solid var(--verde2);border-radius:.75rem;padding:1rem;margin:.5rem 0;font-weight:700;color:var(--verde)}
+.card ul a{overflow-wrap:anywhere}
+footer{background:var(--verde);color:#fff;text-align:center;padding:1.5rem 1rem;margin-top:2rem}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="hero">
+<svg class="icono" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+<circle cx="36" cy="36" r="33" fill="none" stroke="#ffe3a3" stroke-width="4"/>
+<path d="M36 54c-9-6-17-12-17-20a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 8-8 14-17 20z" fill="#ffe3a3"/>
+</svg>
+<h1>Amistad FM</h1>
+<p class="lema">Cruzando fronteras</p>
+<p class="desde">Emisora en línea para escuchar cuando quieras</p>
+<svg class="ola" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<path d="M0 60 Q 75 20 150 55 T 300 50 T 450 65 T 600 40 T 750 60 T 900 45 T 1050 62 T 1200 50 V 90 H 0 Z" fill="#c98b27" opacity="0.9"/>
+<path d="M0 72 Q 100 40 200 66 T 400 62 T 600 74 T 800 58 T 1000 70 T 1200 64 V 90 H 0 Z" fill="#f6faf9"/>
+</svg>
+</header>
+<main id="contenido" tabindex="-1" class="wrap">
+<section class="card" aria-labelledby="afm">
+<h2 id="afm"><span class="emoji" aria-hidden="true">🎧</span>Escucha Amistad FM</h2>
+<p>Amistad FM, cruzando fronteras, transmite en vivo. Usa el reproductor o los botones de volumen; también puedes abrir el enlace directo si tu reproductor no suena.</p>
+<audio controls preload="none" aria-label="Reproductor de Amistad FM" src="https://jcbroadcast.org:8000/amistadfm"></audio>
+<div class="vol" role="group" aria-label="Volumen de Amistad FM"><button type="button" data-vol="1" aria-label="Subir volumen de Amistad FM">Subir volumen</button><button type="button" data-vol="-1" aria-label="Bajar volumen de Amistad FM">Bajar volumen</button><span class="volv" role="status" aria-live="polite">Volumen 100%</span></div>
+<p>Si el reproductor no suena, <a href="https://jcbroadcast.org:8000/amistadfm">escucha Amistad FM por el enlace directo</a>.</p>
+<p class="pronto">Muy pronto publicaremos aquí la programación y el correo de contacto de Amistad FM.</p>
+</section>
+<section class="card" aria-labelledby="enlaces">
+<h2 id="enlaces"><span class="emoji" aria-hidden="true">📻</span>Enlace de escucha</h2>
+<ul>
+<li><strong>Amistad FM:</strong> <a href="https://jcbroadcast.org:8000/amistadfm">https://jcbroadcast.org:8000/amistadfm</a></li>
+</ul>
+</section>
+</main>
+<footer><p>© Amistad FM</p></footer>
+<script>
+(function(){
+  document.querySelectorAll('.vol button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var g=b.closest('.vol'),a=g.parentElement.querySelector('audio'),v=g.querySelector('.volv');
+      var nv=Math.min(1,Math.max(0,Math.round((a.volume+parseInt(b.getAttribute('data-vol'),10)*0.1)*10)/10));
+      a.volume=nv;v.textContent='Volumen '+Math.round(nv*100)+'%';
+    });
+  });
+})();
+</script>
+</body>
+</html>
